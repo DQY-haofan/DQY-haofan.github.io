@@ -13,6 +13,58 @@
   .pub{justify-content:space-between;gap:24px}
   .paper-thumb{display:block;flex:none;object-fit:contain;mix-blend-mode:multiply}
 }
+
+.hero{height:clamp(196px,16vw,270px);background-position:center 39%}
+.intro{margin-top:-65px;gap:clamp(30px,5vw,78px)}
+.intro-text{padding-top:96px}
+.portraits{width:33%;max-width:306px;position:relative;flex:none;user-select:none}
+.frame{position:relative;aspect-ratio:5/6;overflow:hidden;border-radius:15px;background:#e6e5e2;border:5px solid var(--paper);touch-action:pan-y pinch-zoom;cursor:grab}
+.frame:active{cursor:grabbing}
+.frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transition:opacity .32s;pointer-events:none}
+.frame img[aria-hidden=false]{opacity:1}
+.selectors,.dots,.portraits button{display:flex;align-items:center;justify-content:center}
+.selectors{gap:8px}
+.portraits button{cursor:pointer;border:0;background:transparent;padding:0;width:26px;height:36px;color:var(--ink)}
+.portraits .step{width:40px}
+.dots button:before{content:"";width:7px;height:7px;border-radius:50%;background:#bcc7c8}
+.dots button[aria-current=true]:before,.dots button:hover:before{background:#154c65}
+.step:hover{color:var(--link)}
+.portraits figcaption{text-align:center;color:var(--muted);font-size:14px;line-height:1.4;min-height:1.4em;text-wrap:balance}
+.portraits:focus-visible,.portraits button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:760px){
+.hero{height:155px;background-position:center 41%}
+.intro{gap:0;margin-top:-53px}
+.portraits{width:min(50vw,196px)}
+.frame{border-width:4px}
+.intro-text{padding-top:0}
+.portraits figcaption{font-size:12px;min-height:2.8em}
+.dots button{width:28px}
+}
+@media(prefers-reduced-motion:reduce){.frame img{transition:none}}
+
+.identity{display:flex;align-items:flex-start;gap:32px;margin-top:-70px;position:relative}
+.identity .avatar{width:202px;height:202px}
+.bio{padding-top:86px}
+.bio .role{margin:3px 0 0}
+.bio .contact{margin:2px 0 0}
+.intro{margin-top:32px;padding-top:30px;border-top:1px solid var(--line);gap:clamp(32px,5vw,72px);flex-direction:row;align-items:flex-start}
+.intro-text{padding-top:0}
+.portraits{width:26%;max-width:248px}
+.frame{aspect-ratio:1.28;border:0;border-radius:9px}
+.frame img:nth-child(1){object-position:center 30%}
+.frame img:nth-child(2){object-position:center 42%}
+.frame img:nth-child(3){object-position:center 34%}
+.portraits figcaption{font-size:13px;min-height:2.8em;line-height:1.4}
+#research{margin-top:26px}
+@media(max-width:760px){
+.identity{align-items:center;flex-direction:column;gap:8px;margin-top:-55px}
+.identity .avatar{width:145px;height:145px}
+.bio{padding:0}
+.bio .contact{justify-content:center}
+.intro{flex-direction:column;align-items:center;margin-top:22px;padding-top:22px;gap:12px}
+.portraits{width:min(76%,280px)}
+.frame{aspect-ratio:1.38}
+}
 </style>
 </head>
 <body>
@@ -24,29 +76,33 @@
 <a href="#news"><span class="en" lang="en">News</span><span class="zh" lang="zh">动态</span></a>
 <a href="#publications"><span class="en">Publications</span><span class="zh">论文</span></a>
 <a href="#conferences"><span class="en" lang="en">Talks</span><span class="zh" lang="zh">报告</span></a>
-<a href="#cv"><span class="en" lang="en">CV</span><span class="zh" lang="zh">履历</span></a><a href="#gallery"><span class="en">Gallery</span><span class="zh">照片</span></a>
+<a href="#cv"><span class="en" lang="en">CV</span><span class="zh" lang="zh">履历</span></a>
 <button aria-label="Switch language" id="lang" type="button">中文</button>
 </div>
 </nav>
 </header>
 <main class="wrap">
-<section class="intro">
-<div class="intro-text">
-<h1><span class="en" lang="en">Haofan Dong <span class="cn-name">董昊凡</span></span><span class="zh" lang="zh">董昊凡 <span class="cn-name">Haofan Dong</span></span></h1>
-<p class="role">
+<div class="identity"><img alt="Haofan Dong" class="avatar" src="assets/img/headshot.jpg"/><div class="bio"><h1><span class="en" lang="en">Haofan Dong <span class="cn-name">董昊凡</span></span><span class="zh" lang="zh">董昊凡 <span class="cn-name">Haofan Dong</span></span></h1><p class="role">
 <span class="en">PhD Candidate, Department of Engineering, University of Cambridge</span>
 <span class="zh">剑桥大学工程系博士研究生</span>
-</p>
-<p class="lede"><span class="en" lang="en">What can a satellite signal tell us beyond the data it carries?</span><span class="zh" lang="zh">卫星信号里，除了数据还有什么？</span></p>
-<p><span class="en" lang="en">I work on satellite communications and sensing. I study how well a transmitter’s radio fingerprint can distinguish one satellite from another. I also developed a way to estimate rain rate from signal loss and tested it on 215 satellite links.</span><span class="zh" lang="zh">我研究卫星通信与感知。发射机在信号中留下的细微差异，能帮我们分辨出是哪颗卫星吗？我也利用降雨引起的信号衰减来估计雨强，并在 215 条卫星链路上验证了这一方法。</span></p><p class="aff"><span class="en" lang="en">I work with Professor <a href="https://cxc.eng.cam.ac.uk/people/ozgur-baris-akan">Özgür Barış Akan</a> at the <a href="https://cxc.eng.cam.ac.uk/">Centre for neXt Communications</a> in Cambridge. In 2026, I was a research intern at Nokia Bell Labs Cambridge.</span><span class="zh" lang="zh">我在剑桥大学 <a href="https://cxc.eng.cam.ac.uk/">Centre for neXt Communications</a> 攻读博士学位，导师是 <a href="https://cxc.eng.cam.ac.uk/people/ozgur-baris-akan">Özgür Barış Akan</a> 教授。2026 年，我在诺基亚贝尔实验室剑桥分部实习。</span></p>
-<p class="contact">
+</p><p class="contact">
 <a href="mailto:hd489@cam.ac.uk"><span class="en" lang="en">Email</span><span class="zh" lang="zh">邮箱</span></a>
 <a href="https://scholar.google.com/citations?user=tuhdAK0AAAAJ">Google Scholar</a>
 <a href="https://www.linkedin.com/in/haofan-dong-4571b3212/">LinkedIn</a>
 <a href="https://cxc.eng.cam.ac.uk/people/haofan-dong"><span class="en" lang="en">CXC profile</span><span class="zh" lang="zh">CXC 个人主页</span></a>
-</p>
+</p></div></div><section class="intro">
+<div class="intro-text">
+
+
+<p class="lede"><span class="en" lang="en">What can a satellite signal tell us beyond the data it carries?</span><span class="zh" lang="zh">卫星信号里，除了数据还有什么？</span></p>
+<p><span class="en" lang="en">I work on satellite communications and sensing. I study how well a transmitter’s radio fingerprint can distinguish one satellite from another. I also developed a way to estimate rain rate from signal loss and tested it on 215 satellite links.</span><span class="zh" lang="zh">我研究卫星通信与感知。发射机在信号中留下的细微差异，能帮我们分辨出是哪颗卫星吗？我也利用降雨引起的信号衰减来估计雨强，并在 215 条卫星链路上验证了这一方法。</span></p><p class="aff"><span class="en" lang="en">I work with Professor <a href="https://cxc.eng.cam.ac.uk/people/ozgur-baris-akan">Özgür Barış Akan</a> at the <a href="https://cxc.eng.cam.ac.uk/">Centre for neXt Communications</a> in Cambridge. In 2026, I was a research intern at Nokia Bell Labs Cambridge.</span><span class="zh" lang="zh">我在剑桥大学 <a href="https://cxc.eng.cam.ac.uk/">Centre for neXt Communications</a> 攻读博士学位，导师是 <a href="https://cxc.eng.cam.ac.uk/people/ozgur-baris-akan">Özgür Barış Akan</a> 教授。2026 年，我在诺基亚贝尔实验室剑桥分部实习。</span></p>
+
 </div>
-<img alt="Haofan Dong" class="avatar" src="assets/img/headshot.jpg"/>
+<figure class="portraits" id="gallery" tabindex="0">
+<div class="frame"><img alt="" aria-hidden="false" data-en="Global PhD Student Forum · Shanghai, 2026" data-zh="全球高层次博士生学术论坛 · 上海，2026" src="assets/img/sjtu-talk.jpg"/><img alt="" aria-hidden="true" data-en="EuMC Young Engineer Prize · London, 2026" data-zh="EuMC 青年工程师奖 · 伦敦，2026" src="assets/img/eumc-seated.jpg"/><img alt="" aria-hidden="true" data-en="Nokia Bell Labs · Cambridge, 2026" data-zh="诺基亚贝尔实验室 · 剑桥，2026" src="assets/img/bell-labs.jpg"/></div>
+<div class="selectors"><button class="step" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="rotate(0 12 12)"></path></svg></button><div class="dots"><button aria-current="true" type="button"></button><button aria-current="false" type="button"></button><button aria-current="false" type="button"></button></div><button class="step" type="button"><svg aria-hidden="true" height="18" viewbox="0 0 24 24" width="18"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" transform="rotate(180 12 12)"></path></svg></button></div>
+<figcaption aria-atomic="true" aria-live="polite"></figcaption>
+</figure>
 </section>
 <section id="research">
 <h2><span class="en">Research</span><span class="zh">研究方向</span></h2>
@@ -114,61 +170,61 @@
 <div><a class="title" href="https://doi.org/10.1109/TIFS.2026.3750742">Fisher Information Limits of Satellite RF Fingerprint Identifiability for Authentication</a>
 <p><b>H. Dong</b>, O. B. Akan</p>
 <p class="venue">IEEE Transactions on Information Forensics and Security, vol. 21, pp. 9710–9722, 2026</p></div>
-<img class="paper-thumb" src="assets/img/tifs.jpg" alt="" loading="lazy" width="156" height="84">
+<img alt="" class="paper-thumb" height="84" loading="lazy" src="assets/img/tifs.jpg" width="156"/>
 </div>
 <div class="pub">
 <div><a class="title" href="https://doi.org/10.1109/TWC.2025.3572276">DebriSense: THz-Based Integrated Sensing and Communications (ISAC) for Debris Detection and Classification in the Internet of Space (IoS)</a>
 <p><b>H. Dong</b>, O. B. Akan</p>
 <p class="venue">IEEE Transactions on Wireless Communications, vol. 24, no. 11, pp. 9282–9295, 2025</p></div>
-<img class="paper-thumb" src="assets/img/debrisense.jpg" alt="" loading="lazy" width="156" height="84">
+<img alt="" class="paper-thumb" height="84" loading="lazy" src="assets/img/debrisense.jpg" width="156"/>
 </div>
 <div class="pub">
 <div><a class="title" href="https://doi.org/10.1109/TCOMM.2026.3686700">Performance Limits of Hardware-Constrained THz Inter-Satellite MIMO-ISAC Systems</a>
 <p><b>H. Dong</b>, O. B. Akan</p>
 <p class="venue">IEEE Transactions on Communications, vol. 74, pp. 7794–7807, 2026</p></div>
-<img class="paper-thumb" src="assets/img/tcom.jpg" alt="" loading="lazy" width="156" height="84">
+<img alt="" class="paper-thumb" height="84" loading="lazy" src="assets/img/tcom.jpg" width="156"/>
 </div>
 <div class="pub">
 <div><a class="title" href="https://doi.org/10.1109/JIOT.2025.3624590">Martian Dust Storm Detection with THz Opportunistic Integrated Sensing and Communication in the Internet of Space (IoS)</a>
 <p><b>H. Dong</b>, O. B. Akan</p>
 <p class="venue">IEEE Internet of Things Journal, vol. 13, no. 1, pp. 582–594, 2026</p></div>
-<img class="paper-thumb" src="assets/img/mars.jpg" alt="" loading="lazy" width="156" height="84">
+<img alt="" class="paper-thumb" height="84" loading="lazy" src="assets/img/mars.jpg" width="156"/>
 </div>
 <div class="pub">
 <div><a class="title" href="https://doi.org/10.1017/pasa.2026.10249">A Reversed Solar Illumination Dependence of Unintended Emission from Starlink Direct-to-Cell Satellites at 72–234 MHz with the EDA2</a>
 <p><b>H. Dong</b>, H. Wang, H. Cai, O. B. Akan</p>
 <p class="venue">Publications of the Astronomical Society of Australia, vol. 43, e111, 2026</p></div>
-<img class="paper-thumb" src="assets/img/pasa-scene.jpg" alt="" loading="lazy" width="156" height="84">
+<img alt="" class="paper-thumb" height="84" loading="lazy" src="assets/img/pasa-scene.jpg" width="156"/>
 </div>
 <div class="pub">
 <div><a class="title" href="https://doi.org/10.1109/LWC.2026.3697114">Distortion Is Not Noise: On the Limits of the Kappa Model for Monostatic ISAC</a>
 <p><b>H. Dong</b>, O. B. Akan</p>
 <p class="venue">IEEE Wireless Communications Letters, vol. 15, pp. 3284–3288, 2026</p></div>
-<img class="paper-thumb" src="assets/img/wcl.jpg" alt="" loading="lazy" width="156" height="84">
+<img alt="" class="paper-thumb" height="84" loading="lazy" src="assets/img/wcl.jpg" width="156"/>
 </div>
 <div class="pub">
 <div><a class="title" href="https://doi.org/10.1109/TAES.2026.3707867">Risk-Aware Link Adaptation for Ka-Band LEO Satellite Downlinks Under Ionospheric Disturbances</a>
 <p>H. Wang, <b>H. Dong</b>, H. Cai, O. B. Akan</p>
 <p class="venue">IEEE Transactions on Aerospace and Electronic Systems, vol. 62, pp. 13348–13360, 2026</p></div>
-<img class="paper-thumb" src="assets/img/taes-risk.jpg" alt="" loading="lazy" width="156" height="84">
+<img alt="" class="paper-thumb" height="84" loading="lazy" src="assets/img/taes-risk.jpg" width="156"/>
 </div>
 <div class="pub">
 <div><a class="title" href="https://doi.org/10.1109/TAES.2026.3729948">Payload–Deadline Proxy Characterization for Isolated Transfers Over LEO RF and Optical Access Links</a>
 <p>H. Wang, O. T. Baydas, H. Cai, <b>H. Dong</b>, O. B. Akan</p>
 <p class="venue">IEEE Transactions on Aerospace and Electronic Systems, vol. 62, pp. 17856–17870, 2026</p></div>
-<img class="paper-thumb" src="assets/img/taes-payload.jpg" alt="" loading="lazy" width="156" height="84">
+<img alt="" class="paper-thumb" height="84" loading="lazy" src="assets/img/taes-payload.jpg" width="156"/>
 </div>
 <h3 class="sub"><span class="en" lang="en">Conference papers</span><span class="zh" lang="zh">会议论文</span></h3><div class="pub">
 <div><a class="title" href="https://doi.org/10.23919/EuMC69230.2026.11748354">Ku-Band Satellite Signals for Rain Rate Estimation: Performance Limits and 215-Link Validation</a>
 <p><b>H. Dong</b>, O. B. Akan</p>
 <p class="venue">European Microwave Conference, London, pp. 841–844, 2026 · <span class="en">EuMC Young Engineer Prize</span><span class="zh">获 EuMC 青年工程师奖</span></p></div>
-<img class="paper-thumb" src="assets/img/eumc.jpg" alt="" loading="lazy" width="156" height="84">
+<img alt="" class="paper-thumb" height="84" loading="lazy" src="assets/img/eumc.jpg" width="156"/>
 </div>
 <div class="pub">
 <div><a class="title" href="https://doi.org/10.23919/EuRAD69232.2026.11747323">Joint Range and Spin Rate Estimation of Tumbling Space Targets Using OFDM Radar</a>
 <p><b>H. Dong</b>, O. B. Akan</p>
 <p class="venue">European Radar Conference, London, pp. 457–460, 2026 · <span class="en">Young Engineer Prize shortlist</span><span class="zh">青年工程师奖入围</span></p></div>
-<img class="paper-thumb" src="assets/img/eurad-system.jpg" alt="" loading="lazy" width="156" height="84">
+<img alt="" class="paper-thumb" height="84" loading="lazy" src="assets/img/eurad-system.jpg" width="156"/>
 </div>
 <div class="pub">
 <div><a class="title" href="https://doi.org/10.1117/12.3123665">Detection and Geolocation of Centimetre-Scale Space Debris with Mega-Constellation Satellite Crosslinks</a>
@@ -210,11 +266,6 @@
 <li><b><span class="en" lang="en">Wuhan University of Technology</span><span class="zh" lang="zh">武汉理工大学</span></b> · <span class="en">Electronic and Computer Engineering, 2+2 joint programme, 2018–2020</span><span class="zh">电子与计算机工程 2+2 联合培养，2018–2020</span></li>
 </ul>
 <p><span class="en" lang="en"><b>Languages</b> · Mandarin Chinese, native · English, working language</span><span class="zh" lang="zh"><b>语言</b> · 普通话为母语，英语为工作语言</span></p></section></div>
-
-<section id="gallery">
-<h2><span class="en">Gallery</span><span class="zh">照片</span></h2>
-<div class="gallery"><figure><img alt="" src="assets/img/sjtu-talk.jpg"/><figcaption><span class="en" lang="en">Speaking at the Global PhD Student Forum, Shanghai Jiao Tong University · October 2026</span><span class="zh" lang="zh">在上海交通大学全球高层次博士生学术论坛作报告 · 2026 年 10 月</span></figcaption></figure><figure><img alt="" class="top" src="assets/img/bell-labs.jpg"/><figcaption><span class="en" lang="en">During my internship at Nokia Bell Labs Cambridge · 2026</span><span class="zh" lang="zh">在诺基亚贝尔实验室剑桥分部实习期间 · 2026 年</span></figcaption></figure><figure><img alt="" class="top" src="assets/img/eumc-seated.jpg"/><figcaption><span class="en" lang="en">EuMC Young Engineer Prize · European Microwave Week, London · October 2026</span><span class="zh" lang="zh">EuMC 青年工程师奖 · 欧洲微波周，伦敦 · 2026 年 10 月</span></figcaption></figure></div>
-</section>
 </main>
 <footer class="foot">© 2026 Haofan Dong</footer>
 <script>const b=document.getElementById('lang');
@@ -235,6 +286,50 @@ b.addEventListener('click',()=>{
  try {localStorage.setItem('lang',lang)} catch {}
  const url=new URL(location.href);
  if(url.searchParams.has('lang')){url.searchParams.set('lang',lang);try{history.replaceState(null,'',url)}catch{}}
-});</script>
+});
+const portraits=document.querySelector('.portraits');
+const frame=portraits.querySelector('.frame');
+const photos=Array.from(frame.querySelectorAll('img'));
+const dots=Array.from(portraits.querySelectorAll('.dots button'));
+const steps=portraits.querySelectorAll('.step');
+let activePhoto=0, drag=null;
+function showPhoto(index){
+  activePhoto=(index+photos.length)%photos.length;
+  const zh=document.documentElement.lang==='zh';
+  portraits.setAttribute('aria-label',zh?'个人照片':'Photos of Haofan Dong');
+  steps[0].setAttribute('aria-label',zh?'上一张':'Previous photo');
+  steps[1].setAttribute('aria-label',zh?'下一张':'Next photo');
+  photos.forEach((photo,i)=>{
+    const caption=zh?photo.dataset.zh:photo.dataset.en;
+    photo.setAttribute('aria-hidden',String(i!==activePhoto));
+    dots[i].setAttribute('aria-current',String(i===activePhoto));
+    dots[i].setAttribute('aria-label',(i+1)+' / '+photos.length+' · '+caption);
+    if(i===activePhoto){
+      const [event,place]=caption.split(' · ');
+      portraits.querySelector('figcaption').replaceChildren(event,document.createElement('br'),place);
+    }
+  });
+}
+dots.forEach((dot,i)=>dot.addEventListener('click',()=>showPhoto(i)));
+steps.forEach((btn,i)=>btn.addEventListener('click',()=>showPhoto(activePhoto+(i?1:-1))));
+portraits.addEventListener('keydown',event=>{
+ if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+  event.preventDefault();showPhoto(activePhoto+(event.key==='ArrowRight'?1:-1));
+ }
+});
+frame.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ drag={x:e.clientX,y:e.clientY,id:e.pointerId};frame.setPointerCapture(e.pointerId);
+});
+frame.addEventListener('pointerup',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ drag=null;
+ if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.3)showPhoto(activePhoto+(dx<0?1:-1));
+});
+frame.addEventListener('pointercancel',()=>drag=null);
+b.addEventListener('click',()=>showPhoto(activePhoto));
+showPhoto(0);
+</script>
 </body>
 </html>
